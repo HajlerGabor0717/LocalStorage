@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feladatkezelő</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Feladatok</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-filter="all">
+                    <span class="icon">📋</span>
+                    <span class="label">Minden</span>
+                    <span class="count" id="countAll">0</span>
+                </button>
+                <button class="nav-item" data-filter="active">
+                    <span class="icon">⏳</span>
+                    <span class="label">Aktív</span>
+                    <span class="count" id="countActive">0</span>
+                </button>
+                <button class="nav-item" data-filter="completed">
+                    <span class="icon">✓</span>
+                    <span class="label">Befejezett</span>
+                    <span class="count" id="countCompleted">0</span>
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <h1>Feladatkezelő</h1>
+                <div class="topbar-actions">
+                    <span class="date" id="currentDate"></span>
+                </div>
+            </header>
+
+            <section class="content">
+                <form id="taskForm" class="task-form">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        placeholder="Új feladat írása..."
+                        required
+                    />
+                    <button type="submit" class="btn-submit">Hozzáadás</button>
+                </form>
+
+                <div class="tasks-wrapper">
+                    <div id="tasksList" class="tasks"></div>
+                    <div id="emptyState" class="empty">
+                        <p>Nincsenek feladatok</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
